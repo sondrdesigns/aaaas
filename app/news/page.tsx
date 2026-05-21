@@ -1,47 +1,73 @@
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
-import Link from "next/link";
-import { ArrowRight, Calendar } from "lucide-react";
+"use client";
 
-export default function News() {
-  const mockNews = [
-    { title: "Announcing the 2026 Inaugural Fellowship Form", date: "March 15, 2026", category: "Academy News" },
-    { title: "Summer Academy Applications Opening Soon", date: "March 10, 2026", category: "Programs" },
-    { title: "Congressional Fellows Mentorship Highlights", date: "February 28, 2026", category: "Recap" },
-  ];
+import { useEffect, useState } from "react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Card } from "@/components/ui/Card";
+import { getNews, type NewsPost } from "@/lib/store";
+import { useStore } from "@/lib/useStore";
+import { Megaphone } from "lucide-react";
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  if (isNaN(+d)) return iso;
+  return d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export default function NewsPage() {
+  const v = useStore();
+  const [posts, setPosts] = useState<NewsPost[]>([]);
+
+  useEffect(() => {
+    setPosts(getNews());
+  }, [v]);
 
   return (
-    <div className="flex flex-col min-h-screen pb-24">
-      <section className="pt-40 md:pt-48 pb-16 bg-surface-muted border-b border-slate-200">
-        <div className="container mx-auto px-4 md:px-6">
-          <SectionHeading alignment="center" subtitle="Updates">
-            Academy News & Insights
-          </SectionHeading>
-        </div>
-      </section>
-      <section className="py-20">
-        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {mockNews.map((news, i) => (
-                 <Card key={i} className="flex flex-col h-full overflow-hidden hover:shadow-md transition-shadow group">
-                    <div className="aspect-video bg-slate-200 relative overflow-hidden">
-                       <div className="absolute inset-0 bg-brand-primary/10 group-hover:bg-transparent transition-colors"></div>
-                    </div>
-                    <div className="p-6 flex flex-col flex-grow">
-                       <div className="flex items-center justify-between mb-4">
-                          <span className="text-xs font-semibold uppercase tracking-wider text-brand-accent">{news.category}</span>
-                          <span className="text-xs text-text-muted flex items-center"><Calendar size={12} className="mr-1"/> {news.date}</span>
-                       </div>
-                       <h3 className="text-xl font-bold text-brand-primary mb-4">{news.title}</h3>
-                       <div className="mt-auto pt-4">
-                          <Link href="#" className="flex items-center text-sm font-medium text-brand-primary hover:text-brand-accent transition-colors">
-                             Read Full Story <ArrowRight size={16} className="ml-1" />
-                          </Link>
-                       </div>
-                    </div>
-                 </Card>
+    <div>
+      <PageHeader
+        eyebrow="Newsroom"
+        title="News & Announcements"
+        subtitle="The latest from the Asian American Academy of Arts and Sciences."
+      />
+
+      <section className="py-16 md:py-20 bg-white min-h-[40vh]">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          {posts.length === 0 ? (
+            <p className="text-center text-text-muted">
+              No announcements have been posted yet.
+            </p>
+          ) : (
+            <div className="space-y-6">
+              {posts.map((post) => (
+                <Card
+                  key={post.id}
+                  className="p-7 border-slate-100 hover:shadow-md transition-shadow"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-primary bg-surface-tint px-2.5 py-1 rounded-full">
+                      <Megaphone size={12} />
+                      {post.category}
+                    </span>
+                    <span className="text-xs text-text-muted">
+                      {formatDate(post.date)}
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-bold text-text-main mb-2 leading-snug">
+                    {post.title}
+                  </h2>
+                  <p className="text-text-muted leading-relaxed whitespace-pre-line">
+                    {post.body}
+                  </p>
+                  <p className="mt-4 text-xs text-text-muted">
+                    Posted by {post.author}
+                  </p>
+                </Card>
               ))}
-           </div>
+            </div>
+          )}
         </div>
       </section>
     </div>

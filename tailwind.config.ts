@@ -10,17 +10,19 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          primary: "#0B2541",   // Deep Academy Navy
-          secondary: "#153A61", // Lighter Navy
-          accent: "#C3A358",    // Prestige Gold
+          primary: "#2557D6",   // Sapphire Blue
+          secondary: "#4F7DE8", // Azure
+          dark: "#1B3F9E",      // Deep blue (for footer / contrast surfaces)
+          accent: "#F0A92B",    // Amber
         },
         surface: {
           light: "#FFFFFF",
-          muted: "#F8FAFC",     // Cool Gray
+          muted: "#F4F7FC",     // Cool light blue-gray
+          tint: "#EAF0FB",      // Soft blue tint
         },
         text: {
-          main: "#0F172A",      // Deep Slate
-          muted: "#475569",     // Muted Slate
+          main: "#1C2536",      // Ink
+          muted: "#5B6577",     // Slate
         }
       },
       fontFamily: {

@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: #FFFFFF;
-    --foreground: #0F172A;
+    --foreground: #1C2536;
   }
 
   body {
@@ -18,5 +18,15 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Shared form control used across the admin console */
+  .input {
+    @apply w-full px-3.5 py-2.5 bg-surface-muted border border-slate-300 rounded-lg text-sm;
+  }
+  .input:focus {
+    @apply outline-none bg-white ring-2 ring-brand-primary/40;
   }
 }
