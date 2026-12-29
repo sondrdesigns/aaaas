@@ -2,17 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Card } from "@/components/ui/Card";
-import { cofounders, advisors, siteContent } from "@/lib/data";
+import { Pending } from "@/components/ui/ComingSoon";
+import { cofounders, siteContent } from "@/lib/data";
 import { getContent } from "@/lib/store";
 import { useStore } from "@/lib/useStore";
 
 function initials(name: string) {
   return name
+    .replace(/\b(Dr|Hon)\.?\s/g, "")
     .split(" ")
     .filter(Boolean)
-    .slice(0, 2)
     .map((w) => w[0])
+    .slice(0, 2)
     .join("")
     .toUpperCase();
 }
@@ -20,9 +21,7 @@ function initials(name: string) {
 export default function FoundersPage() {
   const v = useStore();
   const [intro, setIntro] = useState(siteContent.foundersIntro);
-  const [bios, setBios] = useState<Record<string, string>>(
-    Object.fromEntries(cofounders.map((c) => [c.name, c.description]))
-  );
+  const [bios, setBios] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const content = getContent();
@@ -33,78 +32,68 @@ export default function FoundersPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Who We Are"
-        title="Our Founders & Advisors"
+        eyebrow="Who we are"
+        title="The Founders"
         subtitle="The leaders who established the Academy and set its standards, governance, and mission."
       />
 
-      {/* Intro */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl text-center">
-          <p className="text-lg md:text-xl text-text-muted leading-relaxed">
+      <section className="border-b border-rule">
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-20 text-center">
+          <span className="label block mb-5 text-brass-deep">Introduction</span>
+          <p className="mx-auto max-w-3xl text-xl md:text-2xl leading-[1.5] text-brand-primary">
             {intro}
           </p>
         </div>
       </section>
 
-      {/* Co-founders */}
-      <section className="pb-16 md:pb-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-2xl font-bold text-brand-primary mb-8">
-            Co-Founders
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {cofounders.map((person) => (
-              <Card
-                key={person.name}
-                className="p-6 border-slate-100 hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-14 w-14 rounded-full bg-brand-primary text-white flex items-center justify-center font-bold">
-                    {initials(person.name)}
+      <section>
+        <div className="container mx-auto px-5 md:px-8 py-6 md:py-10">
+          <ul className="mx-auto max-w-3xl">
+            {cofounders.map((p) => {
+              const bio = (bios[p.name] ?? p.description)?.trim();
+              return (
+                <li
+                  key={p.name}
+                  className="py-14 md:py-16 border-b border-rule last:border-b-0 text-center"
+                >
+                  <div className="mx-auto mb-7 w-40 md:w-48 aspect-[4/5] rounded-t-full border border-rule bg-surface-muted flex items-end justify-center overflow-hidden">
+                    {p.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span
+                        className="text-5xl italic text-brand-primary/60 pb-6"
+                        aria-hidden
+                      >
+                        {initials(p.name)}
+                      </span>
+                    )}
                   </div>
-                  <div>
-                    <h3 className="font-bold text-text-main leading-tight">
-                      {person.name}
-                    </h3>
-                    <p className="text-sm text-brand-primary font-medium">
-                      {person.role}
-                    </p>
-                    <p className="text-xs text-text-muted">
-                      {person.affiliation}
-                    </p>
-                  </div>
-                </div>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {bios[person.name] ?? person.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Advisors */}
-      <section className="py-16 md:py-20 bg-surface-muted">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-2xl font-bold text-brand-primary mb-8">
-            Advisory Council
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {advisors.map((person) => (
-              <Card key={person.name} className="p-6 border-slate-100">
-                <h3 className="font-bold text-text-main mb-1">
-                  {person.name}
-                </h3>
-                <p className="text-sm text-brand-primary font-medium mb-3">
-                  {person.role} · {person.affiliation}
-                </p>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {person.description}
-                </p>
-              </Card>
-            ))}
-          </div>
+                  <p className="label !text-[0.68rem] text-brass-deep">
+                    {p.role}
+                  </p>
+                  <h2 className="mt-2 text-3xl md:text-4xl text-brand-primary leading-tight">
+                    {p.name}
+                    {p.credentials && (
+                      <span className="text-text-muted text-2xl">
+                        , {p.credentials}
+                      </span>
+                    )}
+                  </h2>
+                  <p className="mt-1 mb-5 italic text-text-muted">
+                    {p.affiliation}
+                  </p>
+                  <p className="mx-auto max-w-2xl text-text-muted leading-relaxed text-balance">
+                    {bio ? bio : <Pending>Biography coming soon</Pending>}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </div>

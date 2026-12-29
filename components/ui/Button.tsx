@@ -3,25 +3,22 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-primary disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap font-ui font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-deep focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default:
-          "bg-brand-primary text-white shadow-sm hover:bg-brand-dark",
-        destructive:
-          "bg-red-500 text-white shadow-sm hover:bg-red-600",
+        default: "bg-brand-primary text-paper hover:bg-brand-dark",
+        destructive: "bg-seal text-white hover:bg-seal/90",
         outline:
-          "border border-slate-300 bg-transparent shadow-sm hover:bg-surface-tint hover:text-brand-primary",
-        secondary:
-          "bg-brand-accent text-text-main font-semibold shadow-sm hover:bg-brand-accent/85",
-        ghost: "hover:bg-surface-tint hover:text-brand-primary",
-        link: "text-brand-primary underline-offset-4 hover:underline",
+          "border border-brand-primary/70 text-brand-primary bg-transparent hover:bg-brand-primary hover:text-paper",
+        secondary: "bg-brass text-brand-dark hover:bg-[#c29b4d]",
+        ghost: "text-brand-primary hover:bg-surface-tint",
+        link: "text-brand-primary underline underline-offset-4 decoration-brass hover:decoration-brand-primary",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
+        default: "h-10 px-5 text-sm",
+        sm: "h-8 px-3 text-xs",
+        lg: "h-12 px-7 text-[0.95rem]",
         icon: "h-9 w-9",
       },
     },

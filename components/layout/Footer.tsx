@@ -1,150 +1,91 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+
+const programs = [
+  { href: "/summer-academy", label: "Summer Academy" },
+  { href: "/congressional-fellows", label: "Congressional Fellows" },
+  { href: "/summit", label: "Annual Summit" },
+];
+const academy = [
+  { href: "/fellows", label: "Fellows" },
+  { href: "/founders", label: "Founders" },
+  { href: "/news", label: "News" },
+  { href: "/login", label: "Member sign-in" },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
+  const col =
+    "inline-block py-1.5 font-ui text-sm text-paper/75 hover:text-paper transition-colors";
 
   return (
-    <footer className="bg-brand-dark text-white pt-16 pb-8">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand */}
-          <div>
-            <Link href="/" className="inline-block mb-5">
-              <div className="text-2xl font-bold tracking-tight text-white">
-                A<span className="text-brand-accent">A</span>AAS
-              </div>
-              <div className="text-[0.6rem] uppercase tracking-widest text-blue-200 font-medium mt-0.5">
+    <footer className="bg-brand-dark text-paper">
+      <div className="h-[3px] bg-brass" />
+      <div className="container mx-auto px-5 md:px-8 pt-16 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-14">
+          <div className="md:col-span-12 lg:col-span-5">
+            <div className="flex items-center gap-4 mb-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.png"
+                alt=""
+                className="h-16 w-16 object-contain rounded-full bg-paper p-0.5"
+              />
+              <div className="text-2xl leading-tight">
                 Asian American Academy
+                <br />
+                of Arts and Sciences
               </div>
-            </Link>
-            <p className="text-sm text-blue-100/80 leading-relaxed border-l-2 border-brand-accent pl-4">
-              The premier honoring society and leadership platform celebrating
-              Asian American excellence.
+            </div>
+            <p className="italic text-paper/70 max-w-sm">
+              Where excellence is recognized. Where legacy is established.
             </p>
           </div>
 
-          {/* Programs */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-accent mb-5">
-              Programs
-            </h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/summer-academy"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  Summer Academy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/summit"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  Annual Summit
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#congressional-fellows"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  Congressional Fellows
-                </Link>
-              </li>
+          <div className="md:col-span-4 lg:col-span-2 lg:col-start-7">
+            <h2 className="label text-brass mb-5">Programs</h2>
+            <ul className="space-y-0.5">
+              {programs.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={col}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Explore */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-accent mb-5">
-              Explore
-            </h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/founders"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  Our Founders
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/fellows"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  Inaugural Fellows
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/news"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  News &amp; Announcements
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login"
-                  className="text-sm text-blue-100/80 hover:text-white transition-colors"
-                >
-                  Login Portal
-                </Link>
-              </li>
+          <div className="md:col-span-4 lg:col-span-2">
+            <h2 className="label text-brass mb-5">The Academy</h2>
+            <ul className="space-y-0.5">
+              {academy.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={col}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Connect */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-accent mb-5">
-              Connect
-            </h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-sm text-blue-100/80">
-                <Mail size={16} className="mt-0.5 flex-shrink-0 text-brand-accent" />
-                <span>contact@aaaas.org</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-blue-100/80">
-                <MapPin size={16} className="mt-0.5 flex-shrink-0 text-brand-accent" />
-                <span>
-                  Headquarters
-                  <br />
-                  Washington, D.C.
-                </span>
-              </li>
-            </ul>
+          <div className="md:col-span-4 lg:col-span-2">
+            <h2 className="label text-brass mb-5">Contact</h2>
+            <p className="font-ui text-sm text-paper/75 leading-relaxed break-words">
+              contact@aaaas.org
+              <br />
+              Washington, D.C.
+            </p>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-blue-200/70">
-            &copy; {currentYear} Asian American Academy of Arts and Sciences.
-            All rights reserved.
+        <div className="pt-6 border-t border-paper/15 flex flex-col md:flex-row justify-between gap-4 font-ui text-xs text-paper/60">
+          <p>
+            &copy; {year} Asian American Academy of Arts and Sciences. All
+            rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link
-              href="/privacy"
-              className="text-xs text-blue-200/70 hover:text-white transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-xs text-blue-200/70 hover:text-white transition-colors"
-            >
-              Terms of Service
-            </Link>
-            <Link
-              href="/accessibility"
-              className="text-xs text-blue-200/70 hover:text-white transition-colors"
-            >
-              Accessibility
-            </Link>
+          <div className="flex gap-5">
+            <Link href="/privacy" className="inline-block py-2 hover:text-paper">Privacy</Link>
+            <Link href="/terms" className="inline-block py-2 hover:text-paper">Terms</Link>
+            <Link href="/accessibility" className="inline-block py-2 hover:text-paper">Accessibility</Link>
           </div>
         </div>
       </div>

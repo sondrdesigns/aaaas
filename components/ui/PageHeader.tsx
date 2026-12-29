@@ -8,17 +8,14 @@ export function PageHeader({
   subtitle?: string;
 }) {
   return (
-    <section className="relative pt-32 md:pt-40 pb-14 md:pb-16 bg-brand-primary overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-primary to-brand-secondary opacity-90" />
-      <div className="container mx-auto px-4 md:px-6 relative">
-        <span className="inline-block mb-3 text-sm font-semibold uppercase tracking-widest text-brand-accent">
-          {eyebrow}
-        </span>
-        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white max-w-3xl">
+    <section className="border-b border-rule bg-paper paper-grain">
+      <div className="container mx-auto px-5 md:px-8 pt-16 md:pt-24 pb-12 md:pb-16 text-center">
+        <span className="label block mb-5 text-brass-deep">{eyebrow}</span>
+        <h1 className="rise mx-auto max-w-4xl text-4xl md:text-6xl leading-[1.04] text-brand-primary">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 text-lg text-blue-50 max-w-2xl leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-[1.1rem] md:text-xl text-text-muted leading-relaxed">
             {subtitle}
           </p>
         )}

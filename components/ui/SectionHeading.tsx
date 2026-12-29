@@ -6,23 +6,43 @@ const SectionHeading = React.forwardRef<
   React.HTMLAttributes<HTMLHeadingElement> & {
     subtitle?: string;
     alignment?: "left" | "center";
+    tone?: "light" | "dark";
   }
->(({ className, subtitle, alignment = "center", children, ...props }, ref) => (
-  <div className={cn("mb-12", alignment === "center" ? "text-center" : "text-left", className)}>
-    {subtitle && (
-      <span className="inline-block mb-3 text-sm font-semibold uppercase tracking-widest text-brand-accent">
-        {subtitle}
-      </span>
-    )}
-    <h2
-      ref={ref}
-      className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-text-main"
-      {...props}
+>(
+  (
+    { className, subtitle, alignment = "left", tone = "light", children, ...props },
+    ref
+  ) => (
+    <div
+      className={cn(
+        "mb-10",
+        alignment === "center" ? "text-center" : "text-left",
+        className
+      )}
     >
-      {children}
-    </h2>
-  </div>
-));
+      {subtitle && (
+        <span
+          className={cn(
+            "label block mb-4",
+            tone === "dark" ? "text-brass" : "text-brass-deep"
+          )}
+        >
+          {subtitle}
+        </span>
+      )}
+      <h2
+        ref={ref}
+        className={cn(
+          "text-3xl md:text-[2.6rem] leading-[1.1]",
+          tone === "dark" ? "text-paper" : "text-brand-primary"
+        )}
+        {...props}
+      >
+        {children}
+      </h2>
+    </div>
+  )
+);
 SectionHeading.displayName = "SectionHeading";
 
 export { SectionHeading };

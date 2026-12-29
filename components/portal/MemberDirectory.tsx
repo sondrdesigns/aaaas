@@ -44,6 +44,8 @@ export function MemberDirectory({ manageable = false }: { manageable?: boolean }
             className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
           />
           <input
+            type="search"
+            aria-label="Search members"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search members…"
@@ -51,6 +53,7 @@ export function MemberDirectory({ manageable = false }: { manageable?: boolean }
           />
         </div>
         <select
+          aria-label="Filter by category"
           value={activeCat}
           onChange={(e) =>
             setActiveCat(e.target.value as MemberCategory | "all")
@@ -94,7 +97,7 @@ export function MemberDirectory({ manageable = false }: { manageable?: boolean }
                           {m.name}
                         </p>
                         <p className="text-xs text-text-muted truncate">
-                          {m.title} · {m.affiliation}
+                          {m.title}, {m.affiliation}
                         </p>
                       </div>
                       {manageable && (

@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
+import { FactSheet } from "@/components/ui/FactSheet";
 import { summit } from "@/lib/data";
-import { Award, MapPin, CalendarDays } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Annual Summit | AAAAS",
+  title: "Annual Summit",
   description:
-    "The AAAAS Annual Summit — the national convening where each year's class of Fellows is formally inducted.",
+    "The AAAAS Annual Summit, the national convening where each class of Fellows is formally inducted.",
 };
 
 export default function SummitPage() {
@@ -18,90 +16,68 @@ export default function SummitPage() {
       <PageHeader
         eyebrow="The Annual Summit"
         title="Induction of the Fellows"
-        subtitle={summit.summary}
+        subtitle="A national convening of Fellows, alumni, and supporters."
       />
 
-      {/* Summit facts */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-            <Card className="p-6 border-slate-100 flex items-start gap-4">
-              <CalendarDays size={24} className="text-brand-primary mt-0.5" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-text-muted font-semibold">
-                  Edition
-                </p>
-                <p className="font-bold text-text-main">{summit.edition}</p>
-              </div>
-            </Card>
-            <Card className="p-6 border-slate-100 flex items-start gap-4">
-              <MapPin size={24} className="text-brand-primary mt-0.5" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-text-muted font-semibold">
-                  Location
-                </p>
-                <p className="font-bold text-text-main">{summit.location}</p>
-              </div>
-            </Card>
-            <Card className="p-6 border-slate-100 flex items-start gap-4">
-              <Award size={24} className="text-brand-primary mt-0.5" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-text-muted font-semibold">
-                  Centerpiece
-                </p>
-                <p className="font-bold text-text-main">Induction of Fellows</p>
-              </div>
-            </Card>
-          </div>
+      <section className="border-b border-rule">
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-24">
+          <p className="mx-auto max-w-3xl text-center text-xl md:text-[1.7rem] leading-[1.5] text-brand-primary mb-16">
+            {summit.summary}
+          </p>
 
-          {/* Highlights */}
-          <h2 className="text-2xl font-bold text-brand-primary mb-8">
-            What Happens at the Summit
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="text-center">
+            <span className="label block mb-8 text-brass-deep">What happens</span>
+          </div>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 mx-auto max-w-5xl border-t-[3px] border-double border-brand-primary pt-10 text-center">
             {summit.highlights.map((h, i) => (
-              <Card key={h.title} className="p-7 border-slate-100">
-                <div className="h-10 w-10 rounded-lg bg-brand-primary text-white flex items-center justify-center font-bold mb-4">
-                  {i + 1}
-                </div>
-                <h3 className="font-bold text-text-main mb-2">{h.title}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {h.detail}
-                </p>
-              </Card>
+              <li key={h.title}>
+                <span className="block text-3xl italic text-brass-deep mb-3">
+                  {["I", "II", "III"][i]}
+                </span>
+                <h2 className="text-2xl text-brand-primary mb-2">{h.title}</h2>
+                <p className="text-text-muted">{h.detail}</p>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-surface-muted border-b border-rule">
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-20">
+          <div className="mx-auto max-w-xl">
+            <h2 className="label text-brass-deep mb-4 text-center">At a glance</h2>
+            <FactSheet
+              items={[
+                { label: "Edition", value: summit.edition },
+                { label: "Location", value: summit.location },
+                { label: "Date", value: summit.date || undefined },
+                { label: "Registration" },
+              ]}
+            />
           </div>
         </div>
       </section>
 
-      {/* Induction explainer */}
-      <section className="py-16 md:py-20 bg-surface-muted">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <h2 className="text-2xl font-bold text-brand-primary mb-4">
-            The Induction Ceremony
-          </h2>
-          <p className="text-lg text-text-muted leading-relaxed mb-4">
-            The induction of Fellows is the defining moment of the Annual
-            Summit. Each incoming Fellow is formally welcomed into the Academy
-            in recognition of extraordinary achievement and a commitment to
-            shaping the future of the United States.
-          </p>
-          <p className="text-lg text-text-muted leading-relaxed mb-8">
-            The ceremony brings together the new class of Fellows alongside
-            existing Fellows, Summer Academy and Congressional Fellows alumni,
-            and the Academy&apos;s key supporters — a true cross-generational
-            gathering of leadership.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link href="/fellows">
-              <Button className="w-full sm:w-auto">
-                See the Inaugural Fellows
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button variant="outline" className="w-full sm:w-auto">
-                Request Summit Information
-              </Button>
+      <section>
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-24 text-center">
+          <span className="label block mb-5 text-brass-deep">The ceremony</span>
+          <div className="mx-auto max-w-2xl">
+            <p className="text-lg text-text-muted leading-relaxed mb-4 text-balance">
+              The induction is the defining moment of the Summit. Each incoming
+              Fellow is formally welcomed into the Academy in recognition of
+              extraordinary achievement and a commitment to shaping the future
+              of the United States.
+            </p>
+            <p className="text-lg text-text-muted leading-relaxed mb-8 text-balance">
+              The ceremony brings the new class together with existing Fellows,
+              Summer Academy and Congressional Fellows alumni, and the
+              Academy&apos;s supporters.
+            </p>
+            <Link
+              href="/fellows"
+              className="inline-block py-2 font-ui font-semibold text-brand-primary underline underline-offset-[6px] decoration-brass hover:decoration-brand-primary"
+            >
+              About the Fellows
             </Link>
           </div>
         </div>

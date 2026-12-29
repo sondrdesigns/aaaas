@@ -80,9 +80,9 @@ export const MEMBER_CATEGORIES: { id: MemberCategory; label: string }[] = [
 
 const K = {
   users: "aaaas_users_v1",
-  news: "aaaas_news_v1",
-  content: "aaaas_content_v1",
-  members: "aaaas_members_v1",
+  news: "aaaas_news_v2",
+  content: "aaaas_content_v3",
+  members: "aaaas_members_v2",
   chat: "aaaas_chat_v1",
 };
 
@@ -163,18 +163,18 @@ const SEED_NEWS: NewsPost[] = [
   },
   {
     id: "n_2",
-    title: "Stanford Summer Academy for Entrepreneurship Now Accepting Applications",
+    title: "Columbia Summer Program for Leadership & Liberal Arts Approved",
     category: "Programs",
-    body: "Applications are open for the Stanford Summer Academy for Entrepreneurship, a residential program for high-achieving high school students. Participants will learn directly from founders, investors, and AAAAS Fellows.",
-    date: "2026-04-10",
+    body: "AAAAS and Columbia University have approved the Columbia High School Program for Leadership & Liberal Arts, a summer academy for high school students. Dates, eligibility, and application details will be announced soon.",
+    date: "2026-12-29",
     author: "Academy Administrator",
   },
   {
     id: "n_3",
-    title: "Columbia High School Program for Leadership & Liberal Arts Announced",
+    title: "Congressional Fellows D.C. Internship Program Announced",
     category: "Programs",
-    body: "AAAAS is partnering with Columbia University on a forthcoming summer academy focused on leadership development and the liberal arts. Enrollment details will be announced in the coming weeks.",
-    date: "2026-03-22",
+    body: "AAAAS is launching a Congressional Fellows D.C. internship program for early-career leaders. Placements, dates, and the application process are coming soon.",
+    date: "2026-12-29",
     author: "Academy Administrator",
   },
 ];
@@ -199,14 +199,14 @@ const SEED_MEMBERS: DirectoryMember[] = [
   {
     id: "m_sa1",
     name: "Jasmine Park",
-    title: "Summer Academy '25 — Stanford",
+    title: "Summer Academy alumnus",
     affiliation: "Now at MIT",
     category: "summer-alumni",
   },
   {
     id: "m_sa2",
     name: "Kevin Wu",
-    title: "Summer Academy '25 — Stanford",
+    title: "Summer Academy alumnus",
     affiliation: "Now at UC Berkeley",
     category: "summer-alumni",
   },

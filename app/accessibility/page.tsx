@@ -1,26 +1,62 @@
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { Metadata } from "next";
+import { LegalPage } from "@/components/ui/LegalPage";
+
+export const metadata: Metadata = {
+  title: "Accessibility Statement",
+  description:
+    "How the Asian American Academy of Arts and Sciences works to make its website accessible, and how to reach us about a barrier.",
+};
 
 export default function Accessibility() {
   return (
-    <div className="flex flex-col min-h-screen pb-24">
-      <section className="pt-40 md:pt-48 pb-12 border-b border-slate-200">
-        <div className="container mx-auto px-4 md:px-6">
-          <SectionHeading alignment="left" subtitle="Legal">
-            Accessibility Statement
-          </SectionHeading>
-        </div>
-      </section>
-      <section className="py-12">
-        <div className="container mx-auto px-4 md:px-6 max-w-4xl prose prose-sm md:prose-base text-text-muted">
-           <p><strong>Last Updated:</strong> [Date]</p>
-           <p>The Asian American Academy of Arts and Sciences is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone, and applying the relevant accessibility standards.</p>
-           <h3>Feedback</h3>
-           <p>We welcome your feedback on the accessibility of the AAAAS website. Please let us know if you encounter accessibility barriers:</p>
-           <ul>
-             <li>Email: accessibility@aaaas.org</li>
-           </ul>
-        </div>
-      </section>
-    </div>
+    <LegalPage
+      title="Accessibility Statement"
+      updated="December 29, 2026"
+      intro="The Asian American Academy of Arts and Sciences (AAAAS) wants everyone to be able to use this website, including people who use assistive technology. This page explains what we do and how to tell us when something is in the way."
+      sections={[
+        {
+          heading: "Our standard",
+          body: [
+            "We aim for this website to conform to the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. We review new pages and features against that standard before they are published.",
+          ],
+        },
+        {
+          heading: "What we do",
+          body: [
+            [
+              "Every page can be used with a keyboard alone, and a visible focus outline shows where you are.",
+              "A \"Skip to main content\" link is the first thing a keyboard or screen reader user reaches.",
+              "Pages use headings, landmarks, lists, and labeled form fields so that screen readers can describe them.",
+              "Text and interface colors are chosen to meet WCAG AA contrast ratios.",
+              "Text can be enlarged up to 200 percent without losing content, and layouts adapt to small screens.",
+              "Motion is limited, and animation is turned off for visitors whose device is set to reduce motion.",
+              "Images that carry meaning have text alternatives, and decorative images are hidden from assistive technology.",
+              "Information is never conveyed by color alone.",
+            ],
+          ],
+        },
+        {
+          heading: "Known limitations",
+          body: [
+            "Some parts of the member portal and administrator console are newer and are still being reviewed. If you cannot complete a task there, contact us and we will help you directly.",
+            "Pages from our partners, such as Columbia University, are managed by those organizations and may follow their own accessibility policies.",
+          ],
+        },
+        {
+          heading: "Tell us about a barrier",
+          body: [
+            "If you have trouble using any part of this website, or you need information in another format, please contact us. Tell us the page address, what you were trying to do, and the assistive technology you use if you are comfortable sharing it.",
+            "Email: accessibility@aaaas.org",
+            "We aim to reply within five business days, and we will work with you to provide the information or service you need in an accessible way.",
+          ],
+        },
+        {
+          heading: "Ongoing work",
+          body: [
+            "Accessibility is part of how we build and update this site, not a one-time task. We will update this statement when we make significant changes.",
+          ],
+        },
+      ]}
+    />
   );
 }

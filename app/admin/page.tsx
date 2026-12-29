@@ -55,7 +55,7 @@ export default function AdminPage() {
 
   if (!ready || !user || user.role !== "admin") {
     return (
-      <div className="pt-40 pb-40 text-center text-text-muted">Loading…</div>
+      <div className="pt-24 pb-40 text-center text-text-muted">Loading…</div>
     );
   }
 
@@ -69,9 +69,9 @@ export default function AdminPage() {
   return (
     <div className="bg-surface-muted min-h-screen">
       {/* Header */}
-      <section className="pt-32 md:pt-36 pb-10 bg-brand-dark">
+      <section className="pt-14 md:pt-16 pb-10 bg-brand-dark">
         <div className="container mx-auto px-4 md:px-6">
-          <span className="inline-block mb-2 text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          <span className="inline-block mb-2 text-xs font-semibold uppercase tracking-widest text-[#D1A850]">
             Admin Console
           </span>
           <h1 className="text-2xl md:text-3xl font-bold text-white">
@@ -223,7 +223,7 @@ function NewsManager({ authorName }: { authorName: string }) {
             >
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary">
-                  {p.category} · {p.date}
+                  {p.category}, {p.date}
                 </p>
                 <p className="font-semibold text-text-main">{p.title}</p>
               </div>
@@ -567,7 +567,7 @@ function MembersManager() {
                 value={mAff}
                 onChange={(e) => setMAff(e.target.value)}
                 className="input"
-                placeholder="e.g. Now at Stanford"
+                placeholder="e.g. Now at Columbia"
               />
             </Field>
           </div>

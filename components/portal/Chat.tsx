@@ -98,7 +98,7 @@ export function Chat({ user }: { user: SessionUser }) {
           <p className="font-semibold text-text-main text-sm">
             {activeChannel?.type === "group"
               ? activeChannel?.name
-              : `Direct message · ${activeChannel?.name ?? ""}`}
+              : `Direct message with ${activeChannel?.name ?? ""}`}
           </p>
         </div>
 
@@ -150,6 +150,7 @@ export function Chat({ user }: { user: SessionUser }) {
           className="flex items-center gap-2 p-3 border-t border-slate-200 bg-white"
         >
           <input
+            aria-label="Message"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Write a message…"

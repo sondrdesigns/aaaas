@@ -1,137 +1,118 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
-import { summerPrograms } from "@/lib/data";
-import { CheckCircle2, GraduationCap, Sparkles } from "lucide-react";
+import { FactSheet } from "@/components/ui/FactSheet";
+import { ComingSoon } from "@/components/ui/ComingSoon";
+import { columbiaProgramUrl, summerPrograms } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Summer Academy | AAAAS",
+  title: "Summer Academy",
   description:
-    "AAAAS Summer Academies for high school students — entrepreneurship at Stanford and leadership and liberal arts at Columbia.",
+    "The AAAAS Summer Academy: the Columbia High School Program for Leadership & Liberal Arts, for high school students.",
 };
 
+const gains = [
+  {
+    title: "Leadership",
+    text: "Hands-on training in leadership, communication, and civic responsibility.",
+  },
+  {
+    title: "Mentorship",
+    text: "Guidance from AAAAS Fellows: scholars, founders, and public servants.",
+  },
+  {
+    title: "Community",
+    text: "Membership in the alumni network of the Summer Academy and the wider Academy.",
+  },
+];
+
 export default function SummerAcademyPage() {
+  const program = summerPrograms[0];
+
   return (
     <div>
       <PageHeader
-        eyebrow="For High School Students"
-        title="The AAAAS Summer Academy"
-        subtitle="Immersive residential programs that prepare high-achieving high school students to lead — in partnership with the nation's leading universities."
+        eyebrow="For high school students"
+        title="The Summer Academy"
+        subtitle="A summer program that prepares high-achieving students to lead, run in partnership with Columbia University."
       />
 
-      {/* Intro */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <p className="text-lg text-text-muted leading-relaxed">
-            The Summer Academy is the Academy&apos;s feeder program for the next
-            generation of Asian American leaders. Combining rigorous academic
-            exploration with leadership development and mentorship from
-            distinguished Fellows, the Academy equips students with the tools
-            to shape ideas and strengthen institutions.
+      <section className="border-b border-rule">
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-24 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-6">
+            <span className="label text-brass-deep">With {program.partner}</span>
+            <span className="label border border-brand-primary text-brand-primary px-2 py-[3px] !text-[0.64rem] leading-none">
+              Approved
+            </span>
+          </div>
+          <h2
+            data-reveal
+            className="mx-auto max-w-4xl text-3xl md:text-5xl leading-[1.08] text-brand-primary mb-6"
+          >
+            {program.title}
+          </h2>
+          <p className="mx-auto max-w-2xl text-lg text-text-muted leading-relaxed mb-8">
+            {program.description}
           </p>
-        </div>
-      </section>
+          <ul className="mb-10 flex flex-wrap justify-center gap-x-8 gap-y-2 text-brand-primary italic">
+            {program.focus.map((f) => (
+              <li key={f} className="border-b border-brass/60 pb-0.5">
+                {f}
+              </li>
+            ))}
+          </ul>
 
-      {/* Programs */}
-      <section className="pb-16 md:pb-20 bg-white">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {summerPrograms.map((program) => (
-              <Card
-                key={program.title}
-                className="p-8 border-slate-100 hover:shadow-md transition-shadow flex flex-col"
+          <div className="flex flex-wrap items-center justify-center gap-4 font-ui">
+            {columbiaProgramUrl ? (
+              <a
+                href={columbiaProgramUrl}
+                {...(columbiaProgramUrl !== "#" && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+                className="inline-flex items-center gap-2 bg-brand-primary text-paper px-7 h-12 font-semibold hover:bg-brand-dark transition-colors"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="h-12 w-12 rounded-xl bg-brand-primary flex items-center justify-center text-white">
-                    <GraduationCap size={22} />
-                  </div>
-                  <span
-                    className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${
-                      program.status === "Open"
-                        ? "bg-green-100 text-green-700"
-                        : "bg-amber-100 text-amber-700"
-                    }`}
-                  >
-                    {program.status === "Open"
-                      ? "Applications Open"
-                      : "Coming Soon"}
-                  </span>
-                </div>
-                <h2 className="text-xl font-bold text-brand-primary leading-tight mb-1">
-                  {program.title}
-                </h2>
-                <p className="text-sm font-medium text-text-muted mb-4">
-                  In partnership with {program.partner} · {program.audience}
-                </p>
-                <p className="text-text-muted leading-relaxed mb-5">
-                  {program.description}
-                </p>
-                <div className="space-y-2 mb-6">
-                  {program.focus.map((f) => (
-                    <div
-                      key={f}
-                      className="flex items-center gap-2 text-sm text-text-main"
-                    >
-                      <CheckCircle2
-                        size={16}
-                        className="text-brand-primary flex-shrink-0"
-                      />
-                      {f}
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-auto pt-2">
-                  <Link href="/login">
-                    <Button
-                      variant={program.status === "Open" ? "default" : "outline"}
-                      className="w-full"
-                    >
-                      {program.status === "Open"
-                        ? "Request Application Information"
-                        : "Join the Interest List"}
-                    </Button>
-                  </Link>
-                </div>
-              </Card>
-            ))}
+                Visit the Columbia program page <ArrowUpRight size={16} aria-hidden />
+              </a>
+            ) : (
+              <>
+                <span className="inline-flex items-center h-12 px-7 border border-dashed border-brand-primary/50 text-text-muted font-semibold">
+                  Columbia program page
+                </span>
+                <ComingSoon />
+              </>
+            )}
+            <Link
+              href="/login"
+              className="font-semibold text-brand-primary underline underline-offset-[6px] decoration-brass hover:decoration-brand-primary"
+            >
+              Request information
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* What students gain */}
-      <section className="py-16 bg-surface-muted">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center gap-2 mb-8">
-            <Sparkles size={20} className="text-brand-accent" />
-            <h2 className="text-2xl font-bold text-brand-primary">
-              What Students Gain
-            </h2>
+      <section className="border-b border-rule bg-surface-muted">
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-20">
+          <div className="mx-auto max-w-xl">
+            <h2 className="label text-brass-deep mb-4 text-center">Program details</h2>
+            <FactSheet items={program.details} />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Leadership Development",
-                text: "Hands-on training in leadership, communication, and civic responsibility.",
-              },
-              {
-                title: "Direct Mentorship",
-                text: "Guidance from AAAAS Fellows — accomplished scholars, founders, and public servants.",
-              },
-              {
-                title: "A Lasting Network",
-                text: "Membership in the alumni community of the Summer Academies and the wider Academy.",
-              },
-            ].map((item) => (
-              <Card key={item.title} className="p-6 border-slate-100">
-                <h3 className="font-bold text-text-main mb-2">{item.title}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {item.text}
-                </p>
-              </Card>
+        </div>
+      </section>
+
+      <section>
+        <div className="container mx-auto px-5 md:px-8 py-16 md:py-20 text-center">
+          <span className="label block mb-10 text-brass-deep">What students gain</span>
+          <dl className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-brand-primary pt-10">
+            {gains.map((g) => (
+              <div key={g.title}>
+                <dt className="text-2xl text-brand-primary mb-2">{g.title}</dt>
+                <dd className="text-text-muted">{g.text}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
     </div>

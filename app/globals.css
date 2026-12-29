@@ -4,14 +4,53 @@
 
 @layer base {
   :root {
-    --background: #FFFFFF;
-    --foreground: #1C2536;
+    --background: #f7f2e7;
+    --foreground: #17213a;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    @apply antialiased selection:bg-brand-primary selection:text-white;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    @apply antialiased selection:bg-brand-primary selection:text-paper;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7e5f1e;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
@@ -19,14 +58,119 @@
   .text-balance {
     text-wrap: balance;
   }
+  /* Small sans label: eyebrow, table heads, metadata */
+  .label {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .font-ui {
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+  .rule-double {
+    border-top: 3px double #1b2b4b;
+  }
+  /* Faint engraved guilloche behind the seal */
+  .engraving {
+    background-image: repeating-radial-gradient(
+      circle at center,
+      transparent 0 9px,
+      rgba(27, 43, 75, 0.07) 9px 10px
+    );
+  }
+  .paper-grain {
+    background-image: radial-gradient(rgba(23, 33, 58, 0.045) 1px, transparent 1px);
+    background-size: 5px 5px;
+  }
+}
+
+@layer utilities {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.6em); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
+  .rise { opacity: 0; animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .spin-slow { animation: spin-slow 40s linear infinite; }
+  .ticker { animation: ticker 46s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { opacity: 1; animation: none; }
+    .spin-slow, .ticker { animation: none; }
+  }
 }
 
 @layer components {
   /* Shared form control used across the admin console */
   .input {
-    @apply w-full px-3.5 py-2.5 bg-surface-muted border border-slate-300 rounded-lg text-sm;
+    @apply w-full px-3.5 py-2.5 bg-surface-light border border-rule rounded-md text-sm font-ui;
   }
   .input:focus {
-    @apply outline-none bg-white ring-2 ring-brand-primary/40;
+    @apply outline-none bg-white ring-2 ring-brass-deep/40;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Golden eyebrow labels: appear on scroll, then shine gently.         */
+/* At rest the text is solid brass, so it is always readable.          */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready :is(.label.text-brass-deep, .label.text-brass, .label[class*="D1A850"]) {
+    opacity: 0;
+    filter: blur(5px);
+    letter-spacing: 0.32em;
+    transition:
+      opacity 0.9s ease,
+      filter 0.9s ease,
+      letter-spacing 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.reveal-ready :is(.label.text-brass-deep, .label.text-brass, .label[class*="D1A850"]).is-in {
+    opacity: 1;
+    filter: none;
+    letter-spacing: 0.16em;
+    background-image: linear-gradient(
+      100deg,
+      currentColor 0%,
+      currentColor 41%,
+      var(--shine) 50%,
+      currentColor 59%,
+      currentColor 100%
+    );
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: eyebrow-shine 9s ease-in-out 1.3s infinite;
+  }
+}
+.label.text-brass-deep { --shine: #b8902f; }
+.label.text-brass,
+.label[class*="D1A850"] { --shine: #f4e2ac; }
+
+@keyframes eyebrow-shine {
+  0%   { background-position: 100% 0; }
+  16%  { background-position: 0% 0; }
+  100% { background-position: 0% 0; }
+}
+
+/* Section headlines and program rows: one quiet rise into place. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.reveal-ready [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
   }
 }

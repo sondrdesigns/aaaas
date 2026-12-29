@@ -36,21 +36,22 @@ const infoItems = [
   },
   {
     icon: GraduationCap,
-    title: "Summer Academies",
-    text: "Residential programs for high school students at Stanford and Columbia.",
+    title: "Summer Academy",
+    text: "The Columbia program in leadership and the liberal arts, for high school students.",
     href: "/summer-academy",
   },
   {
     icon: Landmark,
     title: "Congressional Fellows",
-    text: "The leadership pipeline for early-career professionals in public service.",
-    href: null,
+    text: "The D.C. internship program for early-career leaders in public service.",
+    href: "/congressional-fellows",
   },
 ];
 
 const sitePages = [
   { href: "/", label: "Home & Mission" },
   { href: "/summer-academy", label: "Summer Academy" },
+  { href: "/congressional-fellows", label: "Congressional Fellows" },
   { href: "/summit", label: "Annual Summit" },
   { href: "/news", label: "News & Announcements" },
   { href: "/fellows", label: "Inaugural Fellows" },
@@ -72,7 +73,7 @@ export default function PortalPage() {
 
   if (!ready || !user || user.role === "admin") {
     return (
-      <div className="pt-40 pb-40 text-center text-text-muted">Loading…</div>
+      <div className="pt-24 pb-40 text-center text-text-muted">Loading…</div>
     );
   }
 
@@ -87,9 +88,9 @@ export default function PortalPage() {
   return (
     <div className="bg-surface-muted min-h-screen">
       {/* Header */}
-      <section className="pt-32 md:pt-36 pb-10 bg-brand-primary">
+      <section className="pt-14 md:pt-16 pb-10 bg-brand-primary">
         <div className="container mx-auto px-4 md:px-6">
-          <span className="inline-block mb-2 text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          <span className="inline-block mb-2 text-xs font-semibold uppercase tracking-widest text-[#D1A850]">
             {roleLabel[user.role]} Portal
           </span>
           <h1 className="text-2xl md:text-3xl font-bold text-white">
